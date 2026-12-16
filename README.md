@@ -3,7 +3,7 @@
 Web app for organizing football tournaments, as a league or a knockout.
 School project for Web Technologies and Applications, 2026-2027.
 
-Live: not published yet.
+Live: https://rubensalgau.github.io/Football-tournaments/
 
 ## Start
 

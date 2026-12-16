@@ -13,4 +13,9 @@ pull request or making a release.
 
 ## Releases
 
-TODO: how a version is released or deployed, if the project has that step.
+Every push to main publishes the app: .github/workflows/deploy-pages.yml
+installs the packages, runs yarn build and puts dist/ on GitHub Pages.
+
+- Address: https://rubensalgau.github.io/Football-tournaments/
+- Result: the "Deploy to GitHub Pages" run, in the Actions tab.
+- Once per repository: Settings > Pages > Source: GitHub Actions.

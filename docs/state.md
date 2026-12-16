@@ -10,8 +10,8 @@ Update it at the end of a work session. Delete what is finished.
 - Status 1, presented on 2026-12-17. The idea and the screens are agreed
   (docs/architecture.md). The empty app has its four routes.
 - The mockups for all eleven screens are in docs/mockups/, approved.
-- Next: start the app in Docker, publish it on GitHub Pages, then build the
-  four Vue screens, one spec each.
+- The app runs in Docker; every push to main publishes it on GitHub Pages.
+- Next: the four Vue screens, one spec each, starting with Login.
 
 ## Open questions
 

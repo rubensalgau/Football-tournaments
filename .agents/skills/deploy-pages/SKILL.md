@@ -17,12 +17,13 @@ Copy this checklist into your reply and tick it as you go:
          password, key or token → stop and ask.
 - [ ] 3. Commit with a message that says what changed, then
          git push origin main. Push rejected → report it; do not force.
-- [ ] 4. Wait for the "pages build and deployment" run on GitHub
-         (Actions tab, about a minute). Failed → report it and stop.
-- [ ] 5. Open the live page: https://<user>.github.io/<repo>/, plus the
-         page name if there is no index.html at the root. It shows the
-         old version → wait a minute and reload (back to 5). 404 → ask
-         the human to check Settings › Pages.
+- [ ] 4. Wait for the "Deploy to GitHub Pages" run (Actions tab), made by
+         .github/workflows/deploy-pages.yml. Failed → report the red step
+         and stop. "Install dependencies" red → is yarn.lock committed?
+- [ ] 5. Open the live page, with the address from docs/workflow.md. Old
+         version → wait a minute and reload (back to 5). 404 → ask the
+         human to check Settings › Pages › Source: GitHub Actions. Blank
+         page → is base: "" still in vite.config.js?
 - [ ] 6. Check it like a user: the page and its CSS load, and one
          Behavior line from the spec works.
 - [ ] 7. Report: the commit, the live address, what you checked.
