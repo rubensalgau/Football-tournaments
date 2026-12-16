@@ -7,13 +7,15 @@ Update it at the end of a work session. Delete what is finished.
 
 ## In progress
 
-- Nothing yet. The repository holds only the agent setup; there is no code.
+- Status 1, presented on 2026-12-17. The idea and the screens are agreed
+  (docs/architecture.md). There is no code yet.
+- Next: the mockups for all ten screens, then the Docker environment, then
+  the three Vue screens, one spec each.
 
 ## Open questions
 
-- Which stack (front end, back end, database)? The human decides.
-- Which feature comes first? It needs a spec in docs/specs/.
-- Branch and commit rules, release: the human fills them in by hand.
+- At least three entries for docs/decisions.md: the human gives the reasons.
+- Branch and commit rules: the human fills them in by hand.
 
 ## Rejected proposals
 

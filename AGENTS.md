@@ -1,12 +1,16 @@
 # Tournament Organizer
 
-Web app for organizing sports tournaments, starting with football; other
-sports (basketball, FIFA) may follow. No code yet.
+Web app for organizing football tournaments in league format: teams, matches
+and scores. School project; other sports may follow. No code yet.
 
 ## Non-standard
-- The stack is not chosen yet: ask the human, do not assume one.
-- Never choose or set up a framework, library or tool unasked; the human decides.
-- Nothing is installed or running: no Node project, Docker, database or API.
+- Stack, set by the course: Vue 3, Vue Router, Vite 8, Tailwind 4, Bootstrap Icons, Yarn 4, Docker.
+- Vue 3 with the Composition API only: <script setup>, ref(), JavaScript (no
+  TypeScript), Tailwind classes. Never the Options API (export default { data() }).
+- Node and Yarn run only in the container. Never npm, never on the host.
+- No server or database yet: data lives in memory and resets on reload.
+- The role (organizer, player, guest) is picked from a menu; it is not a login.
+- Never add a library or tool unasked; the human decides.
 
 ## Structure
 docs/ project memory · bin/ checks · .agents/skills/ procedures
