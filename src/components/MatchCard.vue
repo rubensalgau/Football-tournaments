@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from "vue"
+import { formatDate } from "../dates.js"
 
 const props = defineProps({ match: Object, homeName: String, awayName: String, canEdit: Boolean })
 const emit = defineEmits(["save"])
@@ -21,10 +22,6 @@ const save = function () {
   }
   emit("save", { id: props.match.id, homeScore: home.value, awayScore: away.value })
   error.value = ""
-}
-
-const formatDate = function (date) {
-  return new Date(date + "T00:00").toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" })
 }
 </script>
 

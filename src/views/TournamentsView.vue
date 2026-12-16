@@ -19,7 +19,16 @@ const removeTournament = function (id) {
 </script>
 
 <template>
-  <h1 class="mb-4 text-2xl font-bold">Turnee</h1>
+  <div class="mb-4 flex items-center justify-between gap-4">
+    <h1 class="text-2xl font-bold">Turnee</h1>
+    <RouterLink
+      v-if="role === 'organizer'"
+      to="/tournaments/new"
+      class="rounded-lg bg-brand px-4 py-2 font-semibold text-white"
+    >
+      <i class="bi bi-plus-lg"></i> Turneu nou
+    </RouterLink>
+  </div>
   <p v-if="tournaments.length === 0">Nu există niciun turneu.</p>
   <ul v-else class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
     <TournamentCard

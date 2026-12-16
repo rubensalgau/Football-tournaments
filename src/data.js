@@ -7,9 +7,9 @@ import { ref } from "vue"
 export const role = ref("guest")
 
 export const tournaments = ref([
-  { id: 1, name: "Cupa Orașului", format: "Campionat", state: "în desfășurare" },
-  { id: 2, name: "Cupa de Iarnă", format: "Eliminatorii", state: "în desfășurare" },
-  { id: 3, name: "Liga Studenților", format: "Campionat", state: "urmează" },
+  { id: 1, name: "Cupa Orașului", format: "Campionat", startDate: "2026-12-05", state: "în desfășurare" },
+  { id: 2, name: "Cupa de Iarnă", format: "Eliminatorii", startDate: "2026-12-12", state: "în desfășurare" },
+  { id: 3, name: "Liga Studenților", format: "Campionat", startDate: "2027-03-01", state: "urmează" },
 ])
 
 // The tournament picked on the Teams and Matches screens
@@ -32,12 +32,12 @@ export const teams = ref([
 
 // A score of null means that the match has not been played
 export const matches = ref([
-  { id: 101, tournamentId: 1, homeId: 11, awayId: 14, date: "2027-04-10", time: "18:00", homeScore: 2, awayScore: 1 },
-  { id: 102, tournamentId: 1, homeId: 13, awayId: 12, date: "2027-04-12", time: "18:00", homeScore: null, awayScore: null },
-  { id: 103, tournamentId: 1, homeId: 12, awayId: 14, date: "2027-04-17", time: "18:00", homeScore: null, awayScore: null },
-  { id: 104, tournamentId: 1, homeId: 11, awayId: 13, date: "2027-04-19", time: "18:00", homeScore: null, awayScore: null },
-  { id: 201, tournamentId: 2, homeId: 21, awayId: 22, date: "2027-01-16", time: "10:00", homeScore: 3, awayScore: 1 },
-  { id: 202, tournamentId: 2, homeId: 23, awayId: 24, date: "2027-01-16", time: "12:00", homeScore: 0, awayScore: 2 },
+  { id: 101, tournamentId: 1, homeId: 11, awayId: 14, date: "2026-12-05", time: "18:00", homeScore: 2, awayScore: 1 },
+  { id: 102, tournamentId: 1, homeId: 13, awayId: 12, date: "2026-12-19", time: "18:00", homeScore: null, awayScore: null },
+  { id: 103, tournamentId: 1, homeId: 12, awayId: 14, date: "2026-12-20", time: "18:00", homeScore: null, awayScore: null },
+  { id: 104, tournamentId: 1, homeId: 11, awayId: 13, date: "2027-01-09", time: "18:00", homeScore: null, awayScore: null },
+  { id: 201, tournamentId: 2, homeId: 21, awayId: 22, date: "2026-12-12", time: "10:00", homeScore: 3, awayScore: 1 },
+  { id: 202, tournamentId: 2, homeId: 23, awayId: 24, date: "2026-12-12", time: "12:00", homeScore: 0, awayScore: 2 },
 ])
 
 // Ids for what the organizer adds. It stays here, not in a screen:

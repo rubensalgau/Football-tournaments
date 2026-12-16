@@ -1,4 +1,6 @@
 <script setup>
+import { formatDate } from "../dates.js"
+
 defineProps({ tournament: Object, teamCount: Number, canEdit: Boolean })
 const emit = defineEmits(["remove"])
 </script>
@@ -15,6 +17,7 @@ const emit = defineEmits(["remove"])
       </span>
     </div>
     <p class="mt-1 text-sm text-slate-600">Echipe: {{ teamCount }} · {{ tournament.state }}</p>
+    <p class="text-sm text-slate-600">Începe pe {{ formatDate(tournament.startDate) }}</p>
     <button
       v-if="canEdit"
       class="mt-4 cursor-pointer rounded-lg border border-red-700 px-3 py-1 text-sm text-red-700"
