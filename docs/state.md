@@ -9,8 +9,9 @@ Update it at the end of a work session. Delete what is finished.
 
 - Status 1, presented on 2026-12-17. The idea and the screens are agreed
   (docs/architecture.md). There is no code yet.
-- Next: the mockups for all ten screens, then the Docker environment, then
-  the three Vue screens, one spec each.
+- The mockups for all eleven screens are in docs/mockups/, waiting for the
+  human's approval.
+- Next: the Docker environment, then the four Vue screens, one spec each.
 
 ## Open questions
 

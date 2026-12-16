@@ -1,7 +1,7 @@
 # Tournament Organizer
 
-Web app for organizing football tournaments in league format: teams, matches
-and scores. School project; other sports may follow. No code yet.
+Web app for organizing football tournaments, as a league or a knockout: teams,
+matches and scores. School project; other sports may follow. No code yet.
 
 ## Non-standard
 - Stack, set by the course: Vue 3, Vue Router, Vite 8, Tailwind 4, Bootstrap Icons, Yarn 4, Docker.
@@ -9,7 +9,8 @@ and scores. School project; other sports may follow. No code yet.
   TypeScript), Tailwind classes. Never the Options API (export default { data() }).
 - Node and Yarn run only in the container. Never npm, never on the host.
 - No server or database yet: data lives in memory and resets on reload.
-- The role (organizer, player, guest) is picked from a menu; it is not a login.
+- The user picks a role. Guest enters directly; organizer and player fill in a
+  login form that only checks the format: there are no real accounts yet.
 - Never add a library or tool unasked; the human decides.
 
 ## Structure
@@ -24,6 +25,7 @@ docs/ project memory · bin/ checks · .agents/skills/ procedures
 - docs/conventions.md: before you write code or commit
 - docs/workflow.md: before you open a pull request or release
 - docs/decisions.md: before you reopen a decision
+- docs/mockups/: the Excalidraw mockup of a screen, before you write its spec
 - docs/specs/: the spec, before you build anything
 - docs/ai-log.md: the human's own AI log; read it, never edit it
 - .agents/skills/: procedures, one folder each; read the description at the top of each SKILL.md and follow the one that matches the task

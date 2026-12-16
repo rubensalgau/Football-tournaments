@@ -15,22 +15,31 @@ There is no code yet: this is the agreed shape for the first version.
 
 ## Screens
 
+Every screen has its mockup in docs/mockups/.
+
 Built in Vue in the first version:
 
-- Tournaments: the list of tournaments.
+- Login: pick a role; organizer and player also give an e-mail and a password.
+- Tournaments: the list of tournaments, each with its format.
 - Teams: add a team with a form, see the list, delete a team.
 - Matches: schedule a match and enter its score.
 
-Mockups only, for now: login, new tournament, tournament details, team
-details, standings, match details, player profile.
+Mockups only, for now: new tournament, tournament details, team details, match
+details, standings, knockout bracket, player profile.
+
+## Tournament formats
+
+The organizer picks the format when creating a tournament: league (everyone
+plays everyone, standings on points) or knockout (the loser is out).
 
 ## Roles
 
 - Organizer: adds, changes and deletes.
 - Player and guest: only look.
 
-The role is picked from a menu. It changes what the screen shows; it does not
-protect anything, because there is no login.
+Guest needs no login. Organizer and player go through the login form, but it
+only checks that the fields look right. It does not protect anything: real
+accounts come with the API, in semester 2.
 
 ## How they connect
 
