@@ -3,7 +3,7 @@
 How the main parts connect. Read this before adding a module or changing how
 parts talk to each other. Describe the shape, not every file.
 
-The first version is built: four screens, seven components.
+The first version is built: five screens, eight components.
 
 ## Parts
 
@@ -21,10 +21,11 @@ Built in Vue in the first version:
 
 - Login: pick a role; organizer and player also give an e-mail and a password.
 - Tournaments: the list of tournaments, each with its format.
+- New tournament: name, format and start date.
 - Teams: add a team with a form, see the list, delete a team.
 - Matches: schedule a match and enter its score.
 
-Mockups only, for now: new tournament, tournament details, team details, match
+Mockups only, for now: tournament details, team details, match
 details, standings, knockout bracket, player profile.
 
 ## Tournament formats

@@ -45,4 +45,12 @@ docker compose exec app yarn preview           see dist/ on port 5173; stop yarn
 
 ## Common problems
 
-None recorded yet.
+**"Found another Vite dev process for this project"** (2026-12-17)
+
+yarn dev was already running, started in another terminal. The app works: open
+http://localhost:5173. To start it again from zero:
+
+```
+docker compose restart app
+docker compose exec app yarn dev
+```

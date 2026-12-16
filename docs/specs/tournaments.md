@@ -10,7 +10,7 @@ Anyone sees the tournaments and their format. The organizer can delete one.
 
 ## Out of scope
 
-- Adding a tournament: it has its own mockup and comes later.
+- Adding a tournament: see docs/specs/new-tournament.md.
 - The "Deschide" button and the details screen: mockup only, for now.
 - Standings and the knockout bracket.
 - The data resets on reload.
@@ -18,7 +18,7 @@ Anyone sees the tournaments and their format. The organizer can delete one.
 ## Behavior
 
 - [ ] When the screen opens, then I see each tournament with its name, format
-      (Campionat or Eliminatorii), number of teams and state.
+      (Campionat or Eliminatorii), number of teams, state and start date.
 - [ ] Given I am the organizer, then each tournament has a "Șterge" button.
 - [ ] Given I am a player or a guest, then there is no "Șterge" button.
 - [ ] Given I am the organizer, when I press "Șterge", then the tournament
