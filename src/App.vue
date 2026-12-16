@@ -1,15 +1,21 @@
-<script setup></script>
+<script setup>
+import { useRoute, useRouter } from "vue-router"
+import AppHeader from "./components/AppHeader.vue"
+import { role } from "./data.js"
+
+const route = useRoute()
+const router = useRouter()
+
+const logout = function () {
+  role.value = "guest"
+  router.push("/")
+}
+</script>
 
 <template>
-  <header class="flex flex-wrap items-center gap-4 border-b border-slate-300 bg-slate-100 px-4 py-4">
-    <p class="font-semibold text-brand"><i class="bi bi-trophy-fill"></i> Football Tournaments</p>
-    <nav class="flex gap-4">
-      <RouterLink to="/tournaments">Turnee</RouterLink>
-      <RouterLink to="/teams">Echipe</RouterLink>
-      <RouterLink to="/matches">Meciuri</RouterLink>
-    </nav>
-  </header>
-  <main class="mx-auto max-w-6xl p-4">
+  <!-- The login screen, at "/", has no header -->
+  <AppHeader v-if="route.path !== '/'" :role="role" @logout="logout" />
+  <main class="mx-auto max-w-6xl p-4 pb-24 md:pb-8">
     <RouterView />
   </main>
 </template>
