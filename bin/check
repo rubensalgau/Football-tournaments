@@ -122,9 +122,14 @@ done
 
 # --- Project checks -----------------------------------------------------------
 echo "Project"
-# Add the build, lint and tests here when the project has code, for example:
-#   if npm run build; then ok "build"; else fail "build"; fi
-ok "no project checks yet (add them in bin/check when there is code)"
+if ! docker compose exec -T app true >/dev/null 2>&1; then
+  fail "the container is not running: docker compose up -d"
+elif output=$(docker compose exec -T app yarn build 2>&1); then
+  ok "yarn build"
+else
+  printf '%s\n' "$output"
+  fail "yarn build"
+fi
 
 # --- Result -------------------------------------------------------------------
 echo

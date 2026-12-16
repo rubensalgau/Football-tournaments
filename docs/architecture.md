@@ -3,7 +3,8 @@
 How the main parts connect. Read this before adding a module or changing how
 parts talk to each other. Describe the shape, not every file.
 
-There is no code yet: this is the agreed shape for the first version.
+The first version is being built: the routes exist, the screens are added one
+by one.
 
 ## Parts
 

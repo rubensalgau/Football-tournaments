@@ -6,22 +6,42 @@ How to start the project. This is the page the agent must find when asked
 Write commands exactly as they are typed. If a command differs on Windows,
 give both versions.
 
-There is nothing to start yet: the project has no code. Fill in the sections
-below when the stack is chosen.
+Node and Yarn run only in the container. Git runs on your computer. The
+commands are the same on Windows, macOS and Linux, in the folder with
+compose.yaml.
 
 ## Requirements
 
-Git (on Windows, Git for Windows: bin\check.cmd needs it).
-
-TODO: what else must be installed, with versions.
+- Git (on Windows, Git for Windows: bin\check.cmd needs it).
+- Docker Desktop, started. Nothing else: no Node on your computer.
 
 ## Start
 
-TODO: the command that starts the project, and its address in the browser.
+```
+docker compose up -d
+docker compose exec app yarn
+docker compose exec app yarn dev
+```
+
+The app is at http://localhost:5173. The second command installs the packages:
+it is needed the first time and after yarn.lock changes. The first yarn
+command may ask to download Yarn 4.18.1: answer Y.
 
 ## Stop
 
-TODO: the command that stops it.
+Ctrl+C stops yarn dev, then:
+
+```
+docker compose down
+```
+
+## Other commands
+
+```
+docker compose exec app yarn add <package>     add a package (ask the human first)
+docker compose exec app yarn build             build the version to publish, in dist/
+docker compose exec app yarn preview           see dist/ on port 5173; stop yarn dev first
+```
 
 ## Common problems
 
