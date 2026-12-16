@@ -1,6 +1,6 @@
 # New tournament
 
-Status: draft · Owner: Ruben
+Status: approved · Owner: Ruben
 
 Mockup: docs/mockups/03-turneu-nou.excalidraw · Route: /tournaments/new
 
