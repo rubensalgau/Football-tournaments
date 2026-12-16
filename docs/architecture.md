@@ -3,8 +3,7 @@
 How the main parts connect. Read this before adding a module or changing how
 parts talk to each other. Describe the shape, not every file.
 
-The first version is being built: the routes exist, the screens are added one
-by one.
+The first version is built: four screens, seven components.
 
 ## Parts
 
@@ -49,8 +48,10 @@ prop: it announces the change with an emit, and the view changes the data.
 
 ## Data
 
-Arrays of objects (tournaments, teams, matches) held in ref, in memory. They
-reset on reload.
+src/data.js holds the arrays of objects (tournaments, teams, matches), the role
+and the selected tournament, each in a ref. The views import them, so a change
+made on one screen is still there on the next one. A reload resets everything.
+Teams and matches point to each other by id: tournamentId, homeId, awayId.
 
 ## What does not belong here
 
