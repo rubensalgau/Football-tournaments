@@ -1,6 +1,6 @@
 <script setup>
 import TournamentCard from "../components/TournamentCard.vue"
-import { role, tournaments, teams, matches, selectedId } from "../data.js"
+import { role, tournaments, teams, players, matches, selectedId } from "../data.js"
 
 const countTeams = function (tournamentId) {
   return teams.value.filter((team) => team.tournamentId === tournamentId).length
@@ -8,8 +8,9 @@ const countTeams = function (tournamentId) {
 
 const removeTournament = function (id) {
   tournaments.value = tournaments.value.filter((tournament) => tournament.id !== id)
-  // Its teams and matches would be left without a tournament
+  // Its teams, players and matches would be left without a tournament
   teams.value = teams.value.filter((team) => team.tournamentId !== id)
+  players.value = players.value.filter((player) => player.tournamentId !== id)
   matches.value = matches.value.filter((match) => match.tournamentId !== id)
   // The Teams and Matches screens must not point to a deleted tournament
   if (selectedId.value === id && tournaments.value.length > 0) {

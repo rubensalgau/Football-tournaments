@@ -12,7 +12,10 @@ decides what they can do on the other screens.
 ## Out of scope
 
 - No real accounts: any e-mail and password in the right format get in.
-- The e-mail and the password are not kept or sent anywhere.
+- The password is not kept or sent anywhere. A player's e-mail is kept in
+  memory, until "Ieși" or a reload, to know which player it is.
+- The password is not checked against the e-mail: whoever writes an e-mail
+  enters as that player.
 - No registration and no "Forgot password".
 - No protected routes. Opening another screen directly means entering as guest.
 
@@ -31,6 +34,8 @@ decides what they can do on the other screens.
       I press it again, then it is hidden.
 - [ ] Given a correct e-mail and password, when I press "Intră", then I am on
       the tournaments and the header shows my role.
+- [ ] Given Jucător, when I log in with another e-mail, then I am another player;
+      capitals do not matter.
 - [ ] When I press "Ieși" in the header, then I am back on the login screen.
 
 ## Done when

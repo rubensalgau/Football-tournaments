@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from "vue"
 import { useRouter } from "vue-router"
-import { role } from "../data.js"
+import { role, playerEmail } from "../data.js"
 
 const router = useRouter()
 
@@ -30,6 +30,8 @@ const login = function () {
     }
   }
   role.value = selectedRole.value
+  // Ana@x.ro and ana@x.ro are the same player
+  playerEmail.value = selectedRole.value === "player" ? email.value.toLowerCase() : ""
   router.push("/tournaments")
 }
 </script>

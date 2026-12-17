@@ -1,13 +1,14 @@
 <script setup>
 import { useRoute, useRouter } from "vue-router"
 import AppHeader from "./components/AppHeader.vue"
-import { role } from "./data.js"
+import { role, playerEmail } from "./data.js"
 
 const route = useRoute()
 const router = useRouter()
 
 const logout = function () {
   role.value = "guest"
+  playerEmail.value = ""
   router.push("/")
 }
 </script>

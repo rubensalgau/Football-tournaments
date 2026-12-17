@@ -22,7 +22,7 @@ Anyone sees the tournaments and their format. The organizer can delete one.
 - [ ] Given I am the organizer, then each tournament has a "Șterge" button.
 - [ ] Given I am a player or a guest, then there is no "Șterge" button.
 - [ ] Given I am the organizer, when I press "Șterge", then the tournament
-      disappears, together with its teams and matches.
+      disappears, together with its teams, players and matches.
 - [ ] Given no tournaments are left, then I see "Nu există niciun turneu."
 
 ## Done when

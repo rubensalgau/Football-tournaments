@@ -6,6 +6,9 @@ import { ref } from "vue"
 // "organizer", "player" or "guest"
 export const role = ref("guest")
 
+// Who is logged in, when the role is "player". Each e-mail is a different player.
+export const playerEmail = ref("")
+
 export const tournaments = ref([
   { id: 1, name: "Cupa Orașului", format: "Campionat", startDate: "2026-12-05", state: "în desfășurare" },
   { id: 2, name: "Cupa de Iarnă", format: "Eliminatorii", startDate: "2026-12-12", state: "în desfășurare" },
@@ -29,6 +32,9 @@ export const teams = ref([
   { id: 33, tournamentId: 3, name: "Management" },
   { id: 34, tournamentId: 3, name: "Muzică" },
 ])
+
+// One object for each player in a team: { email, tournamentId, teamId }
+export const players = ref([])
 
 // A score of null means that the match has not been played
 export const matches = ref([

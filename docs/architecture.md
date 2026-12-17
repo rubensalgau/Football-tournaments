@@ -22,7 +22,8 @@ Built in Vue in the first version:
 - Login: pick a role; organizer and player also give an e-mail and a password.
 - Tournaments: the list of tournaments, each with its format.
 - New tournament: name, format and start date.
-- Teams: add a team with a form, see the list, delete a team.
+- Teams: add a team with a form, see the list, delete a team; a player joins or
+  leaves a team.
 - Matches: schedule a match and enter its score.
 
 Mockups only, for now: tournament details, team details, match
@@ -36,7 +37,9 @@ plays everyone, standings on points) or knockout (the loser is out).
 ## Roles
 
 - Organizer: adds, changes and deletes.
-- Player and guest: only look.
+- Player: looks, and joins one team in each tournament. Each e-mail is a
+  different player.
+- Guest: only looks.
 
 Guest needs no login. Organizer and player go through the login form, but it
 only checks that the fields look right. It does not protect anything: real
@@ -49,8 +52,8 @@ prop: it announces the change with an emit, and the view changes the data.
 
 ## Data
 
-src/data.js holds the arrays of objects (tournaments, teams, matches), the role
-and the selected tournament, each in a ref. The views import them, so a change
+src/data.js holds the arrays of objects (tournaments, teams, players, matches),
+the role, the player's e-mail and the selected tournament, each in a ref. The views import them, so a change
 made on one screen is still there on the next one. A reload resets everything.
 Teams and matches point to each other by id: tournamentId, homeId, awayId.
 

@@ -1,6 +1,6 @@
 # AI log
 
-## 2026-12-14: Mockups
+## 2026-12-15: Mockups
 - Generat de AI: A creat cele 11 machete.
 - Scris de mine: Iam scris idea, rolurile pentru aplicatie si .
 - Verificat de mine: Am verificat toate mochetele.
@@ -8,7 +8,7 @@
 - Decizii: Agentul a propus sa fac doar format de liga, dar am decis sa fac si liga si eliminari 
   deoarece unn campionat de o zi difera de unul pe termen lung
 
-## 2026-12-14: Docker and the empty Vue app
+## 2026-12-15: Docker and the empty Vue app
 - Generat de AI: compose.yaml, package.json, the Vite config, the empty app
   with its routes and docs/dev-environment.md, with Claude, after Course 4.
 - Scris de mine: nam scris ceva de mana; am creat fisierul Docker si .yarnrc.yml
@@ -28,7 +28,7 @@
 ## 2026-12-15: Specs of the four screens
 - Generat de AI: specificațiile pentru autentificare, turnee, echipe și meciuri, cu
   Claude.
-- Scris de mine: nimic scris de mana.
+- Scris de mine: Am facut cateva modificari la specificatiile pentru autentificare, turnee, echipe si meciuri
 - Verificat de mine: leam citit toate si am facut anumite modificari iar dupa leam aprobat.
 - Verificat de teste: nu am facut teste aici deoarece nu a fost scris inca vreun cod.
 - Decizii: am decis ca vizitatorul sa nu aiba nevoie de login deoarece nu poate schimba ceva.

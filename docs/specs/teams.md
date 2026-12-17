@@ -7,10 +7,12 @@ Mockup: docs/mockups/05-echipe.excalidraw · Route: /teams
 ## Goal
 
 Anyone sees the teams of a tournament. The organizer adds and deletes them.
+A player joins one of them.
 
 ## Out of scope
 
-- The players of a team and their number: the team details screen comes later.
+- The names or e-mails of the players: only their number is shown.
+- The organizer approving or removing a player.
 - Renaming a team.
 - The data resets on reload.
 
@@ -28,6 +30,17 @@ Anyone sees the teams of a tournament. The organizer adds and deletes them.
       matches, then it disappears from the list.
 - [ ] When I press "Șterge" on a team that has matches, then I see "Echipa are
       meciuri și nu poate fi ștearsă." and it stays.
+- [ ] Each team shows how many players it has.
+- [ ] Given I am a player without a team in this tournament, when I press
+      "Înscrie-te", then the team shows "Echipa ta", its number grows by one and
+      the other teams have no "Înscrie-te".
+- [ ] Given I am in a team, when I pick another tournament, then I can join a
+      team there too.
+- [ ] Given I am in a team, when I press "Părăsește", then I can join again.
+- [ ] Given a player has joined, when I log in with another e-mail, then I am not
+      in that team, but it still counts the first player.
+- [ ] Given the organizer deletes my team, then I can join another one.
+- [ ] Given I am a guest or the organizer, then there is no "Înscrie-te".
 - [ ] Given I am a player or a guest, then I see neither the form nor "Șterge".
 - [ ] Given the tournament has no teams, then I see "Turneul nu are echipe."
 
