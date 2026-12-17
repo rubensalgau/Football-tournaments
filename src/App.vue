@@ -1,14 +1,17 @@
 <script setup>
 import { useRoute, useRouter } from "vue-router"
 import AppHeader from "./components/AppHeader.vue"
-import { role, playerEmail } from "./data.js"
+import { role, userEmail, opened, selectFirst } from "./data.js"
 
 const route = useRoute()
 const router = useRouter()
 
 const logout = function () {
   role.value = "guest"
-  playerEmail.value = ""
+  userEmail.value = ""
+  // The next guest on this computer is someone else
+  opened.value = opened.value.filter((item) => item.email !== "")
+  selectFirst()
   router.push("/")
 }
 </script>

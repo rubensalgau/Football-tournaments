@@ -10,8 +10,8 @@ matches and scores. School project; other sports may follow.
 - Node and Yarn run only in the container: docker compose exec app <command>.
   Never npm, never on the host.
 - No server or database yet: data lives in memory and resets on reload.
-- The user picks a role. Guest enters directly; organizer and player fill in a
-  login form that only checks the format: there are no real accounts yet.
+- The accounts in src/accounts.js are test accounts, not real ones, and public.
+- Screens list tournaments with myTournaments(), never the whole tournaments array.
 - Never add a library or tool unasked; the human decides.
 
 ## Structure

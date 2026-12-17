@@ -11,8 +11,10 @@ Update it at the end of a work session. Delete what is finished.
   (docs/architecture.md).
 - The mockups for all eleven screens are in docs/mockups/, approved.
 - The app runs in Docker; every push to main publishes it on GitHub Pages.
-- The five screens are built from their specs. The human still has to try every
+- The six screens are built from their specs. The human still has to try every
   behavior line and tick it in docs/specs/.
+- docs/specs/join-tournament.md is a draft and has no mockup yet: the human
+  approves it.
 - Next: check the screens by hand (the check-screen skill), then the rehearsal.
 
 ## Open questions

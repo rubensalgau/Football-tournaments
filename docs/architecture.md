@@ -3,7 +3,7 @@
 How the main parts connect. Read this before adding a module or changing how
 parts talk to each other. Describe the shape, not every file.
 
-The first version is built: five screens, eight components.
+The first version is built: six screens, ten components.
 
 ## Parts
 
@@ -19,8 +19,10 @@ Every screen has its mockup in docs/mockups/.
 
 Built in Vue in the first version:
 
-- Login: pick a role; organizer and player also give an e-mail and a password.
-- Tournaments: the list of tournaments, each with its format.
+- Login: pick a role; organizer and player also log in with a test account.
+- Tournaments: the user's tournaments, each with its format; for the organizer,
+  also the link and the code.
+- Join: open a tournament with its link and, for a player, the code.
 - New tournament: name, format and start date.
 - Teams: add a team with a form, see the list, delete a team; a player joins or
   leaves a team.
@@ -36,14 +38,17 @@ plays everyone, standings on points) or knockout (the loser is out).
 
 ## Roles
 
-- Organizer: adds, changes and deletes.
-- Player: looks, and joins one team in each tournament. Each e-mail is a
-  different player.
-- Guest: only looks.
+- Organizer: adds, changes and deletes, only in the tournaments they created.
+- Player: opens a tournament with a link and a code, then joins one team in it.
+- Guest: opens a tournament with a link and only looks.
 
-Guest needs no login. Organizer and player go through the login form, but it
-only checks that the fields look right. It does not protect anything: real
-accounts come with the API, in semester 2.
+Guest needs no login. The accounts are four test accounts in src/accounts.js,
+checked in the browser. This does not protect anything: the passwords, links and
+codes can be read in the code of the page. The server will check them, in
+semester 2.
+
+The screens never show the whole list of tournaments: they ask myTournaments(),
+in src/data.js, for the ones this user may see.
 
 ## How they connect
 
@@ -53,7 +58,8 @@ prop: it announces the change with an emit, and the view changes the data.
 ## Data
 
 src/data.js holds the arrays of objects (tournaments, teams, players, matches),
-the role, the player's e-mail and the selected tournament, each in a ref. The views import them, so a change
+the role, the user's e-mail, the tournaments opened with a link and the selected
+tournament, each in a ref. The views import them, so a change
 made on one screen is still there on the next one. A reload resets everything.
 Teams and matches point to each other by id: tournamentId, homeId, awayId.
 

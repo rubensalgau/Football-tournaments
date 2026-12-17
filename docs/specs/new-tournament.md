@@ -26,13 +26,14 @@ knockout (Eliminatorii).
       and at /tournaments/new I see "Doar organizatorul poate adăuga un turneu."
 - [ ] When the name is empty and I press "Salvează", then I see "Scrie numele
       turneului."
-- [ ] When a tournament already has that name, in capitals or not, then I see
+- [ ] When one of my tournaments already has that name, in capitals or not, then I see
       "Există deja un turneu cu acest nume."
 - [ ] When the date is empty, then I see "Alege data de început."
 - [ ] When the date is before today, then I see "Data de început nu poate fi în
       trecut."
 - [ ] Given a name, a format and a date, when I press "Salvează", then I am on
       the tournaments and the new one is there, with its format and 0 teams.
+- [ ] Given I have just added a tournament, then it has a link and a 4 digit code.
 - [ ] Given I have just added a tournament, when I open Teams, then it is
       already selected.
 - [ ] When I press "Anulează", then I am on the tournaments and nothing is added.

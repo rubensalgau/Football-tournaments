@@ -6,17 +6,65 @@ import { ref } from "vue"
 // "organizer", "player" or "guest"
 export const role = ref("guest")
 
-// Who is logged in, when the role is "player". Each e-mail is a different player.
-export const playerEmail = ref("")
+// The e-mail of the account, or "" for a guest
+export const userEmail = ref("")
 
+// ownerEmail: the organizer who created it, the only one who can change it.
+// linkId: the end of the link. code: what a player writes after the link.
 export const tournaments = ref([
-  { id: 1, name: "Cupa Orașului", format: "Campionat", startDate: "2026-12-05", state: "în desfășurare" },
-  { id: 2, name: "Cupa de Iarnă", format: "Eliminatorii", startDate: "2026-12-12", state: "în desfășurare" },
-  { id: 3, name: "Liga Studenților", format: "Campionat", startDate: "2027-03-01", state: "urmează" },
+  {
+    id: 1,
+    ownerEmail: "organizator1@gmail.com",
+    name: "Cupa Orașului",
+    format: "Campionat",
+    startDate: "2026-12-05",
+    state: "în desfășurare",
+    linkId: "orasului",
+    code: "1234",
+  },
+  {
+    id: 2,
+    ownerEmail: "organizator1@gmail.com",
+    name: "Cupa de Iarnă",
+    format: "Eliminatorii",
+    startDate: "2026-12-12",
+    state: "în desfășurare",
+    linkId: "iarna",
+    code: "2345",
+  },
+  {
+    id: 3,
+    ownerEmail: "organizator2@gmail.com",
+    name: "Liga Studenților",
+    format: "Campionat",
+    startDate: "2027-03-01",
+    state: "urmează",
+    linkId: "studenti",
+    code: "3456",
+  },
 ])
 
+// The tournaments opened with a link: { email, tournamentId }. A guest has the e-mail "".
+export const opened = ref([])
+
+// An organizer sees the tournaments they created; a player or a guest, the ones they opened
+export const myTournaments = function () {
+  if (role.value === "organizer") {
+    return tournaments.value.filter((tournament) => tournament.ownerEmail === userEmail.value)
+  }
+  return tournaments.value.filter((tournament) =>
+    opened.value.find((item) => item.email === userEmail.value && item.tournamentId === tournament.id),
+  )
+}
+
 // The tournament picked on the Teams and Matches screens
-export const selectedId = ref(1)
+export const selectedId = ref(null)
+
+// After a login or a deletion, the old selection may be a tournament this user cannot see
+export const selectFirst = function () {
+  const list = myTournaments()
+  selectedId.value = list.length > 0 ? list[0].id : null
+}
 
 export const teams = ref([
   { id: 11, tournamentId: 1, name: "Unirea" },

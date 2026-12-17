@@ -11,11 +11,10 @@ decides what they can do on the other screens.
 
 ## Out of scope
 
-- No real accounts: any e-mail and password in the right format get in.
-- The password is not kept or sent anywhere. A player's e-mail is kept in
-  memory, until "Ieși" or a reload, to know which player it is.
-- The password is not checked against the e-mail: whoever writes an e-mail
-  enters as that player.
+- Real accounts. The four test accounts are in src/accounts.js, which reaches
+  every visitor's browser: anyone can read the passwords. The server will check
+  them in semester 2.
+- Staying logged in after a reload.
 - No registration and no "Forgot password".
 - No protected routes. Opening another screen directly means entering as guest.
 
@@ -27,15 +26,16 @@ decides what they can do on the other screens.
       on the page, and "Intră" opens the tournaments.
 - [ ] Given Organizator or Jucător, when the e-mail has no @ and I press
       "Intră", then I see "Adresa nu pare un e-mail." and I stay on the page.
-- [ ] Given Organizator or Jucător, when the password has fewer than 8
-      characters and I press "Intră", then I see "Parola are cel puțin 8
-      caractere." and I stay on the page.
+- [ ] When the e-mail has no account or the password is wrong, then I see
+      "E-mailul sau parola este greșită." and I stay on the page.
+- [ ] When the account is right but has the other role, then I see "Contul are
+      alt rol. Alege rolul potrivit." and I stay on the page.
 - [ ] When I press the eye next to the password, then I see the password; when
       I press it again, then it is hidden.
 - [ ] Given a correct e-mail and password, when I press "Intră", then I am on
       the tournaments and the header shows my role.
-- [ ] Given Jucător, when I log in with another e-mail, then I am another player;
-      capitals do not matter.
+- [ ] Given the two players, when I log in with the other e-mail, then I am
+      another player; capitals do not matter in the e-mail.
 - [ ] When I press "Ieși" in the header, then I am back on the login screen.
 
 ## Done when

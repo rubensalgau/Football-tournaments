@@ -1,8 +1,9 @@
 <script setup>
+import NoTournaments from "../components/NoTournaments.vue"
 import TournamentSelect from "../components/TournamentSelect.vue"
 import MatchForm from "../components/MatchForm.vue"
 import MatchCard from "../components/MatchCard.vue"
-import { role, tournaments, teams, matches, selectedId, newId } from "../data.js"
+import { role, teams, matches, selectedId, newId, myTournaments } from "../data.js"
 
 const teamsOfTournament = function () {
   return teams.value.filter((team) => team.tournamentId === selectedId.value)
@@ -42,10 +43,10 @@ const saveScore = function (score) {
 
 <template>
   <h1 class="mb-4 text-2xl font-bold">Meciuri</h1>
-  <p v-if="tournaments.length === 0">Nu există niciun turneu.</p>
+  <NoTournaments v-if="myTournaments().length === 0" :role="role" />
   <div v-else class="grid items-start gap-6 md:grid-cols-3">
     <div class="space-y-4">
-      <TournamentSelect :tournaments="tournaments" :selected-id="selectedId" @select="selectTournament" />
+      <TournamentSelect :tournaments="myTournaments()" :selected-id="selectedId" @select="selectTournament" />
       <!-- A new key makes a new, empty form when the tournament changes -->
       <MatchForm v-if="role === 'organizer'" :key="selectedId" :teams="teamsOfTournament()" @add="addMatch" />
     </div>

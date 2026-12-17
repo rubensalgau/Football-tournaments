@@ -1,7 +1,8 @@
 <script setup>
 import { ref } from "vue"
 import { useRouter } from "vue-router"
-import { role, playerEmail } from "../data.js"
+import { accounts } from "../accounts.js"
+import { role, userEmail, selectFirst } from "../data.js"
 
 const router = useRouter()
 
@@ -18,20 +19,33 @@ const showPassword = ref(false)
 const error = ref("")
 
 const login = function () {
-  // A guest has no fields to check
-  if (selectedRole.value !== "guest") {
-    if (!email.value.includes("@")) {
-      error.value = "Adresa nu pare un e-mail."
-      return
-    }
-    if (password.value.length < 8) {
-      error.value = "Parola are cel puțin 8 caractere."
-      return
-    }
+  if (selectedRole.value === "guest") {
+    enter("guest", "")
+    return
   }
-  role.value = selectedRole.value
-  // Ana@x.ro and ana@x.ro are the same player
-  playerEmail.value = selectedRole.value === "player" ? email.value.toLowerCase() : ""
+  if (!email.value.includes("@")) {
+    error.value = "Adresa nu pare un e-mail."
+    return
+  }
+  // Capitals do not matter in the e-mail, but they do in the password
+  const account = accounts.find(
+    (account) => account.email === email.value.toLowerCase() && account.password === password.value,
+  )
+  if (!account) {
+    error.value = "E-mailul sau parola este greșită."
+    return
+  }
+  if (account.role !== selectedRole.value) {
+    error.value = "Contul are alt rol. Alege rolul potrivit."
+    return
+  }
+  enter(account.role, account.email)
+}
+
+const enter = function (newRole, newEmail) {
+  role.value = newRole
+  userEmail.value = newEmail
+  selectFirst()
   router.push("/tournaments")
 }
 </script>
